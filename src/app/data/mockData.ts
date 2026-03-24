@@ -1,0 +1,306 @@
+// Mock data for demonstration
+import type { 
+  User, 
+  Program, 
+  AccreditationArea, 
+  Document, 
+  Notification,
+  ComplianceScore,
+  SubmissionSchedule,
+  AuditLog
+} from '../types';
+
+export const mockUsers: User[] = [
+  {
+    id: '1',
+    email: 'dean@university.edu',
+    name: 'Dr. Maria Santos',
+    role: 'dean',
+    department: 'College of Engineering',
+  },
+  {
+    id: '2',
+    email: 'chair@university.edu',
+    name: 'Dr. John Reyes',
+    role: 'program-chair',
+    program: 'Computer Science',
+  },
+  {
+    id: '3',
+    email: 'faculty@university.edu',
+    name: 'Prof. Ana Garcia',
+    role: 'faculty',
+    program: 'Computer Science',
+  },
+];
+
+export const mockPrograms: Program[] = [
+  {
+    id: 'prog-1',
+    name: 'Computer Science',
+    code: 'BSCS',
+    chairId: '2',
+    complianceScore: 85,
+  },
+  {
+    id: 'prog-2',
+    name: 'Information Technology',
+    code: 'BSIT',
+    chairId: '2',
+    complianceScore: 78,
+  },
+  {
+    id: 'prog-3',
+    name: 'Civil Engineering',
+    code: 'BSCE',
+    chairId: '2',
+    complianceScore: 92,
+  },
+];
+
+export const mockAreas: AccreditationArea[] = [
+  {
+    id: 'area-1',
+    name: 'Vision, Mission, Goals and Objectives',
+    code: 'VMGO',
+    description: 'Program alignment with institutional VMGO',
+    assignedTo: ['3'],
+  },
+  {
+    id: 'area-2',
+    name: 'Faculty',
+    code: 'FAC',
+    description: 'Faculty qualifications and development',
+    assignedTo: ['3'],
+  },
+  {
+    id: 'area-3',
+    name: 'Curriculum and Instruction',
+    code: 'CI',
+    description: 'Curriculum design and delivery',
+    assignedTo: ['3'],
+  },
+  {
+    id: 'area-4',
+    name: 'Support to Students',
+    code: 'SS',
+    description: 'Student support services and activities',
+  },
+  {
+    id: 'area-5',
+    name: 'Research',
+    code: 'RES',
+    description: 'Research activities and outputs',
+  },
+  {
+    id: 'area-6',
+    name: 'Extension and Community Involvement',
+    code: 'ECI',
+    description: 'Community extension programs',
+  },
+  {
+    id: 'area-7',
+    name: 'Library',
+    code: 'LIB',
+    description: 'Library resources and services',
+  },
+  {
+    id: 'area-8',
+    name: 'Physical Plant and Facilities',
+    code: 'PPF',
+    description: 'Campus infrastructure and facilities',
+  },
+  {
+    id: 'area-9',
+    name: 'Laboratories',
+    code: 'LAB',
+    description: 'Laboratory equipment and facilities',
+  },
+  {
+    id: 'area-10',
+    name: 'Administration',
+    code: 'ADM',
+    description: 'Administrative structure and governance',
+  },
+];
+
+export const mockDocuments: Document[] = [
+  {
+    id: 'doc-1',
+    title: 'VMGO Alignment Matrix 2024-2025',
+    areaId: 'area-1',
+    programId: 'prog-1',
+    uploadedBy: '3',
+    uploadedAt: new Date('2024-03-15'),
+    status: 'approved',
+    academicYear: '2024-2025',
+    fileType: 'PDF',
+    size: 2.4,
+    currentVersion: 2,
+  },
+  {
+    id: 'doc-2',
+    title: 'Faculty Qualification Matrix',
+    areaId: 'area-2',
+    programId: 'prog-1',
+    uploadedBy: '3',
+    uploadedAt: new Date('2024-03-20'),
+    status: 'pending',
+    academicYear: '2024-2025',
+    fileType: 'Excel',
+    size: 1.8,
+    currentVersion: 1,
+  },
+  {
+    id: 'doc-3',
+    title: 'Curriculum Map',
+    areaId: 'area-3',
+    programId: 'prog-1',
+    uploadedBy: '3',
+    uploadedAt: new Date('2024-03-10'),
+    status: 'revision-needed',
+    academicYear: '2024-2025',
+    fileType: 'PDF',
+    size: 3.2,
+    currentVersion: 3,
+  },
+  {
+    id: 'doc-4',
+    title: 'Student Support Services Report',
+    areaId: 'area-4',
+    programId: 'prog-2',
+    uploadedBy: '3',
+    uploadedAt: new Date('2024-03-18'),
+    status: 'approved',
+    academicYear: '2024-2025',
+    fileType: 'Word',
+    size: 1.2,
+    currentVersion: 1,
+  },
+  {
+    id: 'doc-5',
+    title: 'Research Output Summary',
+    areaId: 'area-5',
+    programId: 'prog-3',
+    uploadedBy: '3',
+    uploadedAt: new Date('2024-03-22'),
+    status: 'pending',
+    academicYear: '2024-2025',
+    fileType: 'PDF',
+    size: 4.5,
+    currentVersion: 1,
+  },
+];
+
+export const mockNotifications: Notification[] = [
+  {
+    id: 'notif-1',
+    userId: '3',
+    title: 'Document Revision Required',
+    message: 'Your Curriculum Map submission needs revision. Please check the comments.',
+    type: 'warning',
+    read: false,
+    createdAt: new Date('2024-03-23T10:30:00'),
+  },
+  {
+    id: 'notif-2',
+    userId: '3',
+    title: 'Document Approved',
+    message: 'VMGO Alignment Matrix has been approved by the Dean.',
+    type: 'success',
+    read: false,
+    createdAt: new Date('2024-03-22T14:20:00'),
+  },
+  {
+    id: 'notif-3',
+    userId: '3',
+    title: 'Upcoming Deadline',
+    message: 'Faculty qualification documents are due in 3 days.',
+    type: 'info',
+    read: true,
+    createdAt: new Date('2024-03-21T09:00:00'),
+  },
+  {
+    id: 'notif-4',
+    userId: '2',
+    title: 'New Submission',
+    message: 'Prof. Garcia submitted a new document for review.',
+    type: 'info',
+    read: false,
+    createdAt: new Date('2024-03-23T15:45:00'),
+  },
+  {
+    id: 'notif-5',
+    userId: '1',
+    title: 'Compliance Alert',
+    message: 'IT Program compliance score dropped below 80%.',
+    type: 'warning',
+    read: false,
+    createdAt: new Date('2024-03-24T08:15:00'),
+  },
+];
+
+export const mockComplianceScores: ComplianceScore[] = [
+  { areaId: 'area-1', programId: 'prog-1', score: 95, lastUpdated: new Date('2024-03-15') },
+  { areaId: 'area-2', programId: 'prog-1', score: 82, lastUpdated: new Date('2024-03-20') },
+  { areaId: 'area-3', programId: 'prog-1', score: 78, lastUpdated: new Date('2024-03-10') },
+  { areaId: 'area-4', programId: 'prog-1', score: 88, lastUpdated: new Date('2024-03-12') },
+  { areaId: 'area-5', programId: 'prog-1', score: 75, lastUpdated: new Date('2024-03-08') },
+  { areaId: 'area-1', programId: 'prog-2', score: 80, lastUpdated: new Date('2024-03-14') },
+  { areaId: 'area-2', programId: 'prog-2', score: 76, lastUpdated: new Date('2024-03-19') },
+  { areaId: 'area-3', programId: 'prog-2', score: 78, lastUpdated: new Date('2024-03-11') },
+];
+
+export const mockSchedules: SubmissionSchedule[] = [
+  {
+    id: 'sched-1',
+    areaId: 'area-1',
+    programId: 'prog-1',
+    deadline: new Date('2024-04-15'),
+    status: 'upcoming',
+  },
+  {
+    id: 'sched-2',
+    areaId: 'area-2',
+    programId: 'prog-1',
+    deadline: new Date('2024-03-27'),
+    status: 'due',
+  },
+  {
+    id: 'sched-3',
+    areaId: 'area-3',
+    programId: 'prog-1',
+    deadline: new Date('2024-03-20'),
+    status: 'overdue',
+  },
+];
+
+export const mockAuditLogs: AuditLog[] = [
+  {
+    id: 'audit-1',
+    userId: '1',
+    action: 'Approved Document',
+    entityType: 'Document',
+    entityId: 'doc-1',
+    timestamp: new Date('2024-03-22T14:20:00'),
+    details: 'Approved VMGO Alignment Matrix',
+  },
+  {
+    id: 'audit-2',
+    userId: '3',
+    action: 'Uploaded Document',
+    entityType: 'Document',
+    entityId: 'doc-2',
+    timestamp: new Date('2024-03-20T11:30:00'),
+    details: 'Uploaded Faculty Qualification Matrix',
+  },
+  {
+    id: 'audit-3',
+    userId: '2',
+    action: 'Requested Revision',
+    entityType: 'Document',
+    entityId: 'doc-3',
+    timestamp: new Date('2024-03-23T09:15:00'),
+    details: 'Requested revision on Curriculum Map',
+  },
+];
