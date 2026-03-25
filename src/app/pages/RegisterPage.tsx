@@ -135,7 +135,7 @@ export function RegisterPage() {
                   value={formData.email}
                   onChange={handleInputChange}
                   className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
-                  placeholder="your.email@university.edu"
+                  placeholder="Enter Your ISU email address"
                   required
                 />
               </div>
@@ -160,7 +160,7 @@ export function RegisterPage() {
               </select>
             </div>
 
-            {(formData.role === 'dean' || formData.role === 'program-chair') && (
+            {(formData.role === 'dean' || formData.role === 'program-chair' || formData.role === 'faculty') && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Department
@@ -177,7 +177,7 @@ export function RegisterPage() {
               </div>
             )}
 
-            {formData.role === 'program-chair' && (
+            {(formData.role === 'program-chair' || formData.role === 'faculty') && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Program
@@ -253,7 +253,7 @@ export function RegisterPage() {
         </div>
 
         <p className="text-center text-sm text-gray-600 mt-6">
-          © 2024 University Accreditation System
+         © 2026 Institute of Fisheries Accreditation System
         </p>
       </div>
     </div>

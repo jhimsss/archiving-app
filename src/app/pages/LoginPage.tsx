@@ -75,7 +75,7 @@ export function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
-                  placeholder="your.email@university.edu"
+                  placeholder="Enter your email address"
                   required
                 />
               </div>
@@ -119,6 +119,16 @@ export function LoginPage() {
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
+
+            <button
+                type="button"
+                onClick={() => navigate('/register')}
+                className="text-blue-600 hover:text-blue-700 font-small mt-2 block text-center"
+              >
+                <span className="text-gray-500"> No Account?</span>
+               Create one!
+              </button>
+
           </form>
 
           {/* Demo Accounts */}
