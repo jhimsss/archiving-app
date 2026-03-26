@@ -98,6 +98,7 @@ export function UploadPage() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
+
           {/* Document Information */}
           <div className="bg-white rounded-xl p-6 border border-gray-200 space-y-4">
             <h2 className="font-semibold text-gray-900">Document Information</h2>

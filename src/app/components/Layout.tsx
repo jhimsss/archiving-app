@@ -106,7 +106,7 @@ export function Layout({ children }: LayoutProps) {
                     className="fixed inset-0 z-40"
                     onClick={() => setNotificationOpen(false)}
                   />
-                  <div className="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 z-50 max-h-96 overflow-y-auto">
+                  <div className="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 z-50 max-h-200 overflow-y-auto">
                     <div className="p-4 border-b border-gray-200">
                       <h3 className="font-semibold text-gray-900">Notifications</h3>
                       {unreadCount > 0 && (
@@ -136,7 +136,7 @@ export function Layout({ children }: LayoutProps) {
             </div>
 
             {/* User Menu */}
-            <div className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 rounded-lg">
+            <div className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 rounded-lg" onClick={() => navigate('/settings')}>
               <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
                 <span className="text-sm font-medium text-blue-600">
                   {user?.name?.charAt(0)}

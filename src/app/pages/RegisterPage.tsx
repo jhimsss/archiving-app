@@ -66,8 +66,8 @@ export function RegisterPage() {
 
   const roles: { value: UserRole; label: string; description: string }[] = [
     { value: 'faculty', label: 'Faculty', description: 'Teaching staff member' },
-    { value: 'program-chair', label: 'Program Chair', description: 'Program coordinator' },
-    { value: 'dean', label: 'Dean', description: 'Department head' },
+    // { value: 'program-chair', label: 'Program Chair', description: 'Program coordinator' },
+    // { value: 'dean', label: 'Dean', description: 'Department head' },
   ];
 
   return (
@@ -109,18 +109,58 @@ export function RegisterPage() {
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Full Name
               </label>
-              <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                <input
+                <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">
+                  First Name
+                  </label>
+                  <div className="relative">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <input
+                    type="text"
+                    name="firstName"
+                    value={formData.firstName || ''}
+                    onChange={handleInputChange}
+                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                    placeholder="First name"
+                    required
+                  />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">
+                  Last Name
+                  </label>
+                  <div className="relative">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <input
+                    type="text"
+                    name="lastName"
+                    value={formData.lastName || ''}
+                    onChange={handleInputChange}
+                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                    placeholder="Last name"
+                    required
+                  />
+                  </div>
+                </div>
+                </div>
+                <div>
+                <label className="block text-xs font-medium text-gray-600 mb-1">
+                  Middle Name (Optional)
+                </label>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <input
                   type="text"
-                  name="name"
-                  value={formData.name}
+                  name="middleName"
+                  value={formData.middleName || ''}
                   onChange={handleInputChange}
                   className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
-                  placeholder="Enter your full name"
-                  required
-                />
-              </div>
+                  placeholder="Middle name"
+                  />
+                </div>
+                </div>
             </div>
 
             <div>
@@ -171,7 +211,7 @@ export function RegisterPage() {
                   value={formData.department}
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
-                  placeholder="e.g., College of Engineering"
+                  placeholder="Institute of Fisheries"
                   required
                 />
               </div>
@@ -188,7 +228,7 @@ export function RegisterPage() {
                   value={formData.program}
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
-                  placeholder="e.g., Computer Science"
+                  placeholder="Institute of Fisheries"
                   required
                 />
               </div>

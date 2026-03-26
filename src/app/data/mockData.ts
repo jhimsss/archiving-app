@@ -13,32 +13,32 @@ import type {
 export const mockUsers: User[] = [
   {
     id: '1',
-    email: 'dean@university.edu',
+    email: 'dean@isu.edu',
     name: 'Dr. Maria Santos',
     role: 'dean',
-    department: 'College of Engineering',
+    department: 'Institute of Fisheries',
   },
   {
     id: '2',
-    email: 'chair@university.edu',
+    email: 'chair@isu.edu',
     name: 'Dr. John Reyes',
     role: 'program-chair',
-    program: 'Computer Science',
+    program: 'Institute of Fisheries',
   },
   {
     id: '3',
-    email: 'faculty@university.edu',
+    email: 'faculty@isu.edu',
     name: 'Prof. Ana Garcia',
     role: 'faculty',
-    program: 'Computer Science',
+    program: 'Institute of Fisheries',
   },
 ];
 
 export const mockPrograms: Program[] = [
   {
     id: 'prog-1',
-    name: 'Computer Science',
-    code: 'BSCS',
+    name: 'Institute of Fisheries',
+    code: 'IoF',
     chairId: '2',
     complianceScore: 85,
   },

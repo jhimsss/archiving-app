@@ -31,9 +31,9 @@ export function LoginPage() {
   };
 
   const demoAccounts = [
-    { email: 'dean@university.edu', role: 'Dean' },
-    { email: 'chair@university.edu', role: 'Program Chair' },
-    { email: 'faculty@university.edu', role: 'Faculty' },
+    { email: 'dean@isu.edu', role: 'Dean' },
+    { email: 'chair@isu.edu', role: 'Program Chair' },
+    { email: 'faculty@isu.edu', role: 'Faculty' },
   ];
 
   return (
@@ -117,7 +117,7 @@ export function LoginPage() {
               disabled={loading}
               className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? 'Signing in...' : 'Sign In'}
+              {loading ? 'Logging in...' : 'Log In'}
             </button>
 
             <button
